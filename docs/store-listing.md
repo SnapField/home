@@ -15,8 +15,8 @@ Copy-ready text and answers for the Chrome Web Store Developer Dashboard. Review
 | Pricing | Free |
 | Visibility | Public (or Unlisted while testing) |
 | Support email | [your support email] |
-| Website (optional) | [your website or GitHub repository] |
-| Privacy policy URL | [public HTTPS URL hosting PRIVACY.md] |
+| Website (optional) | https://snapfield.github.io/home/ |
+| Privacy policy URL | https://github.com/SnapField/home/blob/main/PRIVACY.md |
 
 ### Short description (max 132 characters)
 

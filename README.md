@@ -6,6 +6,8 @@ The extension is Manifest V3, uses no runtime libraries, and asks for only four 
 
 > **Status:** ready to load as an unpacked extension. It has not been submitted to the Chrome Web Store yet. The store listing copy, privacy policy, reviewer notes, and all required images are in this repository.
 
+**Links:** [Project home](https://snapfield.github.io/home/) · [Source code on GitHub](https://github.com/SnapField/home) · [Privacy policy](https://github.com/SnapField/home/blob/main/PRIVACY.md)
+
 ---
 
 ## Screenshots
