@@ -169,7 +169,8 @@ Recommended answers, consistent with `PRIVACY.md` and the actual code:
   - Data is not sold or transferred to third parties outside the approved use cases.
   - Data is not used or transferred for purposes unrelated to the item's single purpose.
   - Data is not used or transferred to determine creditworthiness or for lending purposes.
-- **Privacy policy URL:** host the contents of `PRIVACY.md` at a public HTTPS URL and paste that URL. Replace the publisher and contact placeholders in the policy first.
+- **Privacy policy URL:** `https://github.com/SnapField/home/blob/main/PRIVACY.md`. SnapField keeps no data on a server; the policy explains how to contact the publisher.
+- **Chrome Web Store update (from January 2027):** Google announced that the Dashboard will offer an "I do not collect any user data" option and will ask for a privacy policy URL even when that option is selected. Select that option if the Dashboard shows it, and still add the privacy policy URL.
 
 ### Single purpose description
 
@@ -217,6 +218,7 @@ On chrome:// pages, the Chrome Web Store, or the built-in PDF viewer, the popup 
 - [ ] Paste each permission justification, the remote-code answer, the single purpose statement, and the privacy practices answers.
 - [ ] Select the Productivity category, English (US), Free.
 - [ ] Add a support email and privacy policy URL.
+- [ ] Set the mature content setting to No (SnapField has no mature content and is not directed to children under 13).
 - [ ] Run `npm run verify` one last time and load the unpacked folder in a fresh Chrome profile.
 - [ ] Do a manual toolbar-click test on a real website (activeTab is granted by that click).
 - [ ] Check screenshots and listing text one final time for accurate claims and no placeholder text.

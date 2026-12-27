@@ -1,17 +1,21 @@
 # SnapField Privacy Policy
 
-**Effective date:** 26 December 2026
+**Effective date:** 27 December 2026
 
 SnapField is a Chrome extension that fills web forms with values you save. This policy explains what SnapField does with your information. In short: **it keeps your data on your device and does not send it anywhere.**
 
 ## 1. Who this policy is for
 
-This policy applies to the SnapField browser extension and its options page and popup. It does not apply to websites where you use SnapField. Those websites have their own privacy policies.
+This policy applies to:
 
-Add the developer or publisher name and a contact email here before publishing:
+- The SnapField browser extension, its popup, and its options page.
+- The SnapField website at https://snapfield.github.io/home/.
 
-- **Publisher:** [your name or company]
-- **Contact:** [your support email]
+It does not apply to websites where you use SnapField. Those websites have their own privacy policies.
+
+**Publisher (data controller):** SnapField, the project at https://github.com/SnapField/home
+
+**Contact:** https://github.com/SnapField/home/issues (public issue tracker), or the support email shown on the SnapField Chrome Web Store listing.
 
 ## 2. Information SnapField stores
 
@@ -58,11 +62,37 @@ SnapField does not:
 
 These commitments apply to all information obtained through the extension and are consistent with the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
-## 5. Clipboard
+## 5. Cookies, analytics, and consent
+
+- The SnapField website sets no cookies, stores nothing in your browser, and runs no analytics or trackers. It loads no external fonts, scripts, or images.
+- The SnapField website is hosted on GitHub Pages. GitHub may keep standard server logs, such as IP addresses, for security and operation under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- The extension makes no network requests and uses no cookies.
+- The extension stores your values only when you ask it to, for example when you add a value or import a backup. SnapField does not track you, so the website does not show a cookie banner and the extension does not show a consent prompt.
+- SnapField does not use your data for advertising, profiling, or any other purpose.
+
+## 6. Legal bases in the EEA and the UK
+
+If the GDPR or the UK GDPR applies to SnapField, this is how we handle it:
+
+- We do not receive or keep your personal data on any server. Your saved values stay in your browser on your device.
+- The extension stores and uses your values only to do what you ask: save them, show them to you, and fill a field you choose. Under the GDPR and the UK GDPR, this is processing needed to provide the service you request (Article 6(1)(b)).
+- We do not use your data for advertising, profiling, or any other purpose.
+- If you send us a message (for example, in a GitHub issue), we use it only to answer you and to fix the issue. GitHub hosts that discussion under its own privacy statement. Do not post personal data in a public issue.
+- You can stop the processing at any time by deleting your values or uninstalling the extension. This does not affect processing that already happened.
+
+## 7. Your privacy rights
+
+Depending on where you live, you may have rights over your personal data:
+
+- **EEA (GDPR) and UK (UK GDPR):** access, correction, deletion, restriction, objection, data portability, and the right to withdraw consent. You also have the right to complain to a data protection authority. In the UK, this is the Information Commissioner's Office (ICO) at https://ico.org.uk/. In the EEA, it is the authority in your country.
+- **California (CCPA/CPRA) and other US states:** to know, access, correct, or delete personal information, and to opt out of sale or sharing. SnapField does not sell or share personal information, does not use it for targeted advertising, and does not treat you differently if you use your rights. We hold no personal data on a server, so there is no data for us to sell or share, and no financial incentive is offered for your data.
+- **How to use your rights:** Most rights you can use directly in the options page. You can view, change, or delete any value, export a copy, or click **Reset SnapField**. Uninstalling the extension removes its local storage. You can also contact us through the link in section 1. We may need to confirm what data we hold. In practice, we hold none.
+
+## 8. Clipboard
 
 When you click the copy button on a value card, SnapField writes that value to your system clipboard. SnapField does not read from your clipboard. The clipboard is managed by your operating system and other applications.
 
-## 6. Permissions
+## 9. Permissions
 
 SnapField requests four permissions:
 
@@ -75,13 +105,13 @@ SnapField requests four permissions:
 
 SnapField does not request host permissions, `tabs`, `cookies`, `history`, `webRequest`, or other browsing permissions.
 
-## 7. Data sharing and disclosure
+## 10. Data sharing and disclosure
 
-SnapField does not transmit your data, so it has nothing to share or disclose to third parties. It does not disclose data to law enforcement or other authorities because it holds no server-side data.
+SnapField does not transmit your data, so it has nothing to share or disclose to third parties. It does not sell or share personal information, as "sale" and "share" are defined under California law. It does not disclose data to law enforcement or other authorities because it holds no server-side data.
 
 Your browser or device provider may process data according to its own policies. Chrome may keep extension storage as part of your local browser profile and may include extension data in browser backups or sync features you enable at the browser level.
 
-## 8. Retention and deletion
+## 11. Retention and deletion
 
 Your SnapField data stays in local extension storage until you delete it. You can:
 
@@ -94,22 +124,27 @@ Exported backup files are created only when you click **Export a backup**. They 
 
 SnapField has no server-side copies, so there is nothing to request from the developer after you delete your local data.
 
-## 9. Children's privacy
+## 12. Children's privacy and age requirements
 
-SnapField is a general-purpose form-filling tool and is not directed to children. SnapField does not knowingly collect personal information from anyone, including children.
+SnapField is a general-purpose form-filling tool for a general audience. It is not directed to children.
 
-## 10. Security
+- **United States (COPPA):** SnapField is not directed to children under 13, and we do not knowingly collect personal information from children under 13. We do not collect personal information from anyone on a server.
+- **EEA and the UK:** In the UK, the age at which a child can agree to an online service on their own is 13. In most EEA countries it is 16, unless the country has lowered it to 13, 14, or 15. SnapField is not aimed at children. If you are below that age, use SnapField only with the agreement and help of a parent or guardian.
+- **What a parent or guardian can do:** You can delete everything SnapField saved in the options page with **Reset SnapField**, or uninstall the extension. We keep no copies.
+- SnapField shows no ads, does not use tracking, and does not profile users of any age.
+
+## 13. Security
 
 SnapField is designed to reduce risk: it uses the minimum permissions needed for its single purpose, makes no network requests, loads no remote code, and includes a strict Content Security Policy for extension pages. No method of storage is completely secure. Protect access to your device and Chrome profile, and keep backups in a safe place.
 
-## 11. International users
+## 14. International users and EU and UK representation
 
-SnapField does not transfer data across borders because it does not send data off your device. If you use a managed browser profile whose administrator controls extension data, that administrator's policies may apply.
+SnapField does not transfer data across borders because it does not send data off your device. The project is run from outside the EEA and the UK. It has not appointed an EU or UK data protection representative, because the extension keeps your data on your device and does not send it to us. If you use a managed browser profile whose administrator controls extension data, that administrator's policies may apply.
 
-## 12. Changes to this policy
+## 15. Changes to this policy
 
 If this policy changes, the updated version will show a new effective date above. A material change will also be noted in the extension's release notes or listing before it takes effect. Continued use after an update means you accept the updated policy.
 
-## 13. Contact
+## 16. Contact
 
-For privacy questions, use the contact shown at the top of this policy or the support email on the SnapField Chrome Web Store listing.
+For privacy questions, use the contact shown in section 1: https://github.com/SnapField/home/issues, or the support email on the SnapField Chrome Web Store listing.

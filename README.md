@@ -285,7 +285,7 @@ npm run build
 ## Store publishing
 
 1. Read [`docs/store-listing.md`](docs/store-listing.md) and paste the prepared answers into the Chrome Web Store Developer Dashboard. It includes the short description, detailed description, category, permission justifications, remote-code answer, and screenshot captions.
-2. Host [`PRIVACY.md`](PRIVACY.md) at a public HTTPS URL (for example GitHub Pages or your website) and use that URL for the privacy policy field. Replace the contact placeholder in the policy first.
+2. Use the public copy of [`PRIVACY.md`](https://github.com/SnapField/home/blob/main/PRIVACY.md) as the privacy policy URL, or host your own copy at a public HTTPS URL (for example GitHub Pages or your website). If you host your own copy, keep the publisher and contact details current.
 3. Upload `dist/snapfield-1.0.0.zip` from `npm run build`.
 4. Upload the four screenshots, the two promo tiles, and `store-assets/icon-128.png`.
 5. Use the test steps in [`docs/reviewer-notes.md`](docs/reviewer-notes.md) for the reviewer notes or test instructions field.
