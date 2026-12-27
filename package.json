@@ -1,0 +1,16 @@
+{
+  "name": "snapfield",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SnapField — a privacy-first, drag-and-drop form filler extension for Chrome (Manifest V3).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/common.test.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/check.mjs && node --test tests/common.test.mjs"
+  }
+}

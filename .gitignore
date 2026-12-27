@@ -1,0 +1,13 @@
+# Development scratch space and local browser profiles
+.tmp/
+.devtools/
+*.log
+
+# Dependencies (the extension itself has none at runtime)
+node_modules/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
