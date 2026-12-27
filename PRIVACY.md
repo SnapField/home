@@ -15,7 +15,7 @@ It does not apply to websites where you use SnapField. Those websites have their
 
 **Publisher (data controller):** SnapField, the project at https://github.com/SnapField/home
 
-**Contact:** https://github.com/SnapField/home/issues (public issue tracker), or the support email shown on the SnapField Chrome Web Store listing.
+**Contact:** thankslp05@gmail.com, or https://github.com/SnapField/home/issues (public issue tracker).
 
 ## 2. Information SnapField stores
 
@@ -147,4 +147,4 @@ If this policy changes, the updated version will show a new effective date above
 
 ## 16. Contact
 
-For privacy questions, use the contact shown in section 1: https://github.com/SnapField/home/issues, or the support email on the SnapField Chrome Web Store listing.
+For privacy questions, email thankslp05@gmail.com, or use the issue tracker at https://github.com/SnapField/home/issues.

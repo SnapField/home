@@ -14,7 +14,7 @@ Copy-ready text and answers for the Chrome Web Store Developer Dashboard. Review
 | Language | English (United States) |
 | Pricing | Free |
 | Visibility | Public (or Unlisted while testing) |
-| Support email | [your support email] |
+| Support email | thankslp05@gmail.com |
 | Website (optional) | https://snapfield.github.io/home/ |
 | Privacy policy URL | https://github.com/SnapField/home/blob/main/PRIVACY.md |
 
