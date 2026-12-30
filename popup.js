@@ -1001,7 +1001,7 @@
         const ends = r[STORAGE_KEY];
         if (!ends) {
           const date = new Date();
-          date.setDate(date.getDate() + 30);
+          date.setDate(date.getDate() + 7);
           chrome.storage.local.set({ [STORAGE_KEY]: date.toISOString() }, () => {
             resolve(true);
           });
