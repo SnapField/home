@@ -993,6 +993,44 @@
    * --------------------------------------------------------------------- */
 
   async function start() {
+  // Trial check (30‑day free trial, then lock‑out unless subscribed)
+  (async () => {
+    const STORAGE_KEY = 'trialEnds';
+    return new Promise(resolve => {
+      chrome.storage.local.get(STORAGE_KEY, r => {
+        const ends = r[STORAGE_KEY];
+        if (!ends) {
+          const date = new Date();
+          date.setDate(date.getDate() + 30);
+          chrome.storage.local.set({ [STORAGE_KEY]: date.toISOString() }, () => {
+            resolve(true);
+          });
+        } else {
+          const endDate = new Date(ends);
+          if (new Date() > endDate) {
+            // trial expired – show message and disable UI
+            dom.toast.textContent = 'Free trial ended. Purchase $5/month to continue.';
+            dom.toast.classList.add('is-error');
+            dom.toast.hidden = false;
+            dom.fieldList.hidden = true;
+            dom.emptyState.hidden = false;
+            dom.emptyTitle.textContent = 'Trial expired';
+            dom.emptyText.textContent = 'Please subscribe for $5/month to unlock SnapField.';
+            dom.emptyActionBtn.textContent = 'Subscribe';
+            dom.profileSelect.disabled = true;
+            dom.manageBtn.disabled = true;
+            dom.openOptionsBtn.disabled = true;
+            resolve(false);
+          } else {
+            resolve(true);
+          }
+        }
+      });
+    });
+  })().then(trialOk => {
+    if (!trialOk) return;
+  })();
+
     if (isWindowMode) {
       dom.windowModeBadge.hidden = false;
       dom.brandSub.textContent = 'Stays open while you drag';
