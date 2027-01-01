@@ -1,8 +1,8 @@
 # SnapField — Private Form Filler
 
-SnapField is a privacy-first, drag-and-drop form filler for Chrome. Save the values you type into web forms once, then drop them into any form field from the extension popup. Everything stays in local browser storage: no account, no server, and no network requests.
+SnapField is a privacy-first, drag-and-drop form filler for Chrome. Save the values you type into web forms once, then drop them into any form field from the extension popup. Saved profiles and values stay in local browser storage. Billing is optional and handled through a separate backend; no form data is sent to it.
 
-The extension is Manifest V3, uses no runtime libraries, and asks for only four permissions: `storage`, `activeTab`, `scripting`, and `contextMenus`.
+The extension is Manifest V3, uses no runtime libraries, and asks for four core permissions plus an optional permission for its billing backend.
 
 > **Status:** ready to load as an unpacked extension. It has not been submitted to the Chrome Web Store yet. The store listing copy, privacy policy, reviewer notes, and all required images are in this repository.
 
@@ -43,7 +43,8 @@ Store images:
 
 ## Features
 
-- **Local-only data.** Profiles, values, and settings live in `chrome.storage.local` under one key, `snapfieldData`. There are no network requests, analytics, telemetry, or remote code.
+- **Local-only form data.** Profiles, values, and settings live in `chrome.storage.local` under one key, `snapfieldData`. No form data is sent to SnapField's billing service. There are no analytics, telemetry, or remote code.
+- **Optional billing.** Start a 7-day free trial followed by $5/month. Pocketflow-hosted checkout handles recurring payments; a separate Vercel backend verifies signed subscription webhooks. Billing access is checked only after you grant its optional host permission.
 - **Multiple profiles, unlimited fields.** Keep Personal, Work, and other sets of values. Each profile has unlimited custom fields with your own labels and values.
 - **Drag and drop.** Grab the handle on any value card and drop it on a form field. The target field is outlined while you drag, and a success toast confirms the fill.
 - **Click to insert or copy.** Click a card to insert it into the field you last focused, or click the copy icon to put the value on your clipboard. Right-click a card for *Insert*, *Copy*, and *Manage fields*.
@@ -70,7 +71,13 @@ Store images:
 7. On first install, the options page opens. If it does not, open it from the extension's **Details** page → **Extension options**, or click **Manage fields** in the popup.
 8. Optional: open `chrome://extensions/shortcuts` to confirm or change the **Open SnapField** shortcut. Chrome leaves it unassigned if another extension already uses `Ctrl+Shift+Y`.
 
-There are no host permissions and no sign-in. SnapField does nothing on a page until you open the popup, use the page context menu, or trigger a fill on the current tab.
+No general website access or sign-in is required. The billing backend permission is optional and requested only when you start a trial or subscription. SnapField does nothing on a page until you open the popup, use the page context menu, or trigger a fill on the current tab.
+
+### Configure and deploy billing
+
+The extension's billing endpoints are set in `lib/billing.js` and `manifest.json`. Deploy [`billing-backend/`](billing-backend/README.md) to Vercel, configure Vercel KV and Pocketflow server-only secrets, register the signed webhook, and update the backend origin in both extension files to your actual Vercel HTTPS domain. Confirm the Pocketflow offer itself is set to **$5/month with a 7-day trial**. Rotate the API key shared in chat before using it. Until deployed and configured, billing and form filling will remain unavailable.
+
+The no-account trial is tied to a random browser-installation identifier. Clearing extension data or reinstalling may create a new identifier; this is not an identity-grade trial-abuse prevention mechanism.
 
 ### Load from a packed ZIP
 
@@ -163,7 +170,7 @@ After the extension is installed, reloaded, or updated, the first fill on an alr
 
 ## Privacy and permissions
 
-SnapField has no server. Values are stored on this device, in the browser profile's local extension storage. Standard Chrome extension storage is not encrypted; treat the browser profile as you would any other local file.
+Saved form values are stored on this device, in the browser profile's local extension storage. The separate billing backend stores only a random installation identifier and subscription status. Standard Chrome extension storage is not encrypted; treat the browser profile as you would any other local file.
 
 | Permission | Why SnapField needs it |
 | --- | --- |
@@ -171,8 +178,9 @@ SnapField has no server. Values are stored on this device, in the browser profil
 | `activeTab` | Get temporary access to the current tab only after you open the popup, use the page context menu, or invoke the extension shortcut. This is what lets SnapField read a focused field and fill it without asking for access to every website. |
 | `scripting` | Inject `content.js` on demand into the active tab (and its frames where allowed) to find fields, show the drag highlight, and fill values. |
 | `contextMenus` | Add the **SnapField** submenu to the right-click menu of editable fields. |
+| Optional host `https://billing-backend.thankslp05.workers.dev/*` | Contact the billing backend to start checkout or verify subscription status, requested only after you choose the billing action. |
 
-SnapField does **not** request `tabs`, `host_permissions`, `webRequest`, `cookies`, `clipboardRead`, or any other permission. It has no `content_scripts` entry in the manifest and does not run on pages until you invoke it.
+SnapField does **not** request broad website access, `webRequest`, `cookies`, or `clipboardRead`. It has no `content_scripts` entry in the manifest and does not run on pages until you invoke it.
 
 Read the full policy in [`PRIVACY.md`](PRIVACY.md).
 
@@ -248,10 +256,10 @@ To erase everything, use **Reset SnapField** in options or uninstall the extensi
 Requirements: Node.js 18 or newer for the scripts and tests. Chrome 116 or newer for the extension at runtime. The extension has no runtime dependencies and no build step for loading it unpacked.
 
 ```bash
-# Run the unit tests (15 tests for data handling and label matching)
+# Run the unit and billing tests
 npm test
 
-# Run static checks: manifest, permissions, local references, syntax, no network APIs, image sizes
+# Run static checks: manifest, permissions, local references, syntax, image sizes
 npm run check
 
 # Check everything needed before publishing
@@ -264,13 +272,13 @@ npm run build
 ### What was checked
 
 - **Unit tests:** 15/15 pass for normalization, sample data creation, export/import validation, active profile resolution, theme fallback, and label matching.
-- **Static checks:** manifest permissions are exactly the four required values; no host permissions or extra manifest capabilities; all referenced files exist; all JavaScript parses; no network, eval, or remote-code APIs; no inline scripts or inline event handlers; store images have the required dimensions and RGB format.
+- **Static checks:** manifest core permissions are exactly storage, activeTab, scripting, and contextMenus; only the billing backend is requested as an optional host permission; all referenced files exist; all JavaScript parses; no unexpected network, eval, or remote-code APIs; no inline scripts or inline event handlers; store images have the required dimensions and RGB format.
 - **Browser checks (Chromium + Playwright, headless):**
   - Popup, drag and drop, copy, search, card menu, shadow DOM, iframe, dynamic fields, password/maxlength guards, Escape cancel, smart suggestion on/off, and focus switching: 55/55 checks.
   - Options page: initial state, profile and field add/edit/reorder/delete, active profile, theme, suggestions switch, persistence after reload, export, invalid and valid import, profile delete, reset: 100/100 checks.
   - Background context-menu fill (top frame and iframe), drag window opened from the toolbar popup, and restricted-page fallback: 30/30 checks.
   - The production manifest was loaded unpacked in Chromium; the service worker, options page, and action popup started correctly.
-- **Important testing note:** headless Chromium cannot click the real toolbar icon, so a temporary test copy of the extension with `host_permissions: ["http://127.0.0.1/*"]` was used for the fill flows above. The production `manifest.json` keeps the minimal four permissions and has no host permissions. In a normal Chrome window, the real toolbar click grants `activeTab` for that tab.
+- **Important testing note:** headless Chromium cannot click the real toolbar icon, so a temporary test copy of the extension with `host_permissions: ["http://127.0.0.1/*"]` was used for the fill flows above. The production `manifest.json` keeps the four core permissions plus its single optional billing origin. In a normal Chrome window, the real toolbar click grants `activeTab` for that tab.
 
 ### What you should check by hand after loading unpacked
 

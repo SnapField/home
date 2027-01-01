@@ -24,6 +24,6 @@ This Worker provides the Pocketflow checkout, status, and signed-webhook endpoin
    Subscribe to `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.pause`, `customer.subscription.resumed`, and `customer.subscription.deleted`.
 6. Put the webhook signing secret into Cloudflare with `wrangler secret put POCKETSFLOW_WEBHOOK_SECRET`, then deploy again.
 
-The Worker URL is the `*.workers.dev` URL shown after deployment. Before releasing the extension, update its billing API origin and matching optional host permission from the Vercel placeholder to that URL. Test trial activation, renewal/update, cancellation, and status refresh before enabling live checkout.
+The configured Worker URL is `https://billing-backend.thankslp05.workers.dev`. Before releasing the extension, confirm that it is the URL shown after deployment and that its API responds. Test trial activation, renewal/update, cancellation, and status refresh before enabling live checkout.
 
 Do not add API keys or webhook secrets to source files. The checkout endpoint chooses the subscription offer server-side; the extension can send only its random installation ID. No saved form values are sent to this backend.

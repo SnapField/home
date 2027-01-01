@@ -8,9 +8,9 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/common.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
-    "verify": "node scripts/check.mjs && node --test tests/common.test.mjs"
+    "verify": "node scripts/check.mjs && node --test tests/*.test.mjs"
   }
 }

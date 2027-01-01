@@ -12,7 +12,7 @@ Copy-ready text and answers for the Chrome Web Store Developer Dashboard. Review
 | Short name (manifest) | `SnapField` |
 | Category | Productivity |
 | Language | English (United States) |
-| Pricing | Free |
+| Pricing | Free to install; 7-day trial, then $5/month for form filling |
 | Visibility | Public (or Unlisted while testing) |
 | Support email | thankslp05@gmail.com |
 | Website (optional) | https://snapfield.github.io/home/ |
@@ -29,7 +29,7 @@ Fill forms by dragging, clicking, or right-clicking saved values. Your data stay
 ```text
 Stop retyping the same details into every web form. SnapField saves the values you use most and puts them one drag away from any form field.
 
-Everything stays on your device. There is no account, no server, and no tracking.
+Saved form values stay on your device. Start with a 7-day free trial, then $5/month. Billing is handled by Pocketflow through a secure SnapField backend; no saved form values are sent to it.
 
 FILL FORMS YOUR WAY
 • Drag a saved value by its handle and drop it on any form field. The target is outlined while you drag.
@@ -57,19 +57,20 @@ WORKS WITH MODERN FORMS
 
 PRIVATE BY DESIGN
 • Values are stored in Chrome's local extension storage on this device.
-• No network requests. No analytics. No remote code.
-• No host permissions: SnapField works only on the tab where you invoke it.
+• The billing service receives only a random installation ID and subscription status data; saved values remain local.
+• No analytics or remote code. A narrow, optional billing permission is requested only when you start checkout.
+• No general website access: SnapField works only on the tab where you invoke it.
 • Password and file fields are never filled. Values are checked against field length limits.
 • Export your data as JSON, import a backup, or reset everything in one place.
 
 MINIMAL PERMISSIONS
-SnapField asks only for storage, activeTab, scripting, and contextMenus. Each is explained in the listing's privacy section.
+SnapField asks for storage, activeTab, scripting, and contextMenus, plus a user-granted optional host permission for the billing backend. Each is explained in the listing's privacy section.
 
 LIGHT AND DARK
 Follow the system theme or pick Light or Dark in Options. The popup and Options page adapt.
 
 GOOD TO KNOW
-• SnapField fills fields; it never clicks Submit or sends data anywhere.
+• SnapField fills fields; it never clicks Submit or sends saved values to SnapField's billing service.
 • Chrome does not allow extensions to fill fields on chrome:// pages, the Chrome Web Store, or the built-in PDF viewer. Copy and search still work there.
 • After installing or updating the extension, reload an already-open tab if the first fill does not respond.
 ```
@@ -143,7 +144,7 @@ SnapField adds a "SnapField" submenu to the right-click menu of editable form fi
 
 ### Host permissions
 
-No host permissions are requested. If the form asks for an explanation, use: "SnapField does not request host permissions. It relies on activeTab, granted only when the user invokes the extension on the current tab."
+No general host permissions are requested. The single optional billing backend origin is requested only after the user starts billing. The extension relies on activeTab, granted only when the user invokes it on the current tab.
 
 ---
 
@@ -154,7 +155,7 @@ No host permissions are requested. If the form asks for an explanation, use: "Sn
 Ready explanation:
 
 ```text
-No. All JavaScript, HTML, CSS, and images are included in the extension package. The extension makes no network requests, loads no remote scripts or styles, and does not use eval, new Function, or dynamic code generation. Its Content Security Policy for extension pages allows scripts only from 'self'.
+No. All JavaScript, HTML, CSS, and images are included in the extension package. Billing API requests go only to the configured SnapField backend; no remote scripts or styles load, and the extension does not use eval, new Function, or dynamic code generation. Its Content Security Policy for extension pages allows scripts only from 'self'.
 ```
 
 ---
@@ -163,13 +164,13 @@ No. All JavaScript, HTML, CSS, and images are included in the extension package.
 
 Recommended answers, consistent with `PRIVACY.md` and the actual code:
 
-- **Does this extension collect user data?** No.
-- **Data types collected:** leave all of the listed data-type checkboxes unchecked (personally identifiable information, health, financial, authentication, personal communications, location, web history, user activity, website content). SnapField stores user-entered values locally and does not collect or transmit them.
+- **Does this extension collect user data?** Yes: a random installation identifier and subscription status are processed for billing. Saved form values remain local.
+- **Data types collected:** disclose financial/payment and account/subscription data as applicable in the Dashboard. Pocketflow processes payment details; the extension does not receive card numbers. Saved profiles and field values are not collected or transmitted.
 - **Certifications:** check all three Limited Use certifications:
   - Data is not sold or transferred to third parties outside the approved use cases.
   - Data is not used or transferred for purposes unrelated to the item's single purpose.
   - Data is not used or transferred to determine creditworthiness or for lending purposes.
-- **Privacy policy URL:** `https://github.com/SnapField/home/blob/main/PRIVACY.md`. SnapField keeps no data on a server; the policy explains how to contact the publisher.
+- **Privacy policy URL:** `https://github.com/SnapField/home/blob/main/PRIVACY.md`. The policy explains local form-data storage, billing metadata processed by the backend, and how to contact the publisher.
 - **Chrome Web Store update (from January 2027):** Google announced that the Dashboard will offer an "I do not collect any user data" option and will ask for a privacy policy URL even when that option is selected. Select that option if the Dashboard shows it, and still add the privacy policy URL.
 
 ### Single purpose description
@@ -181,7 +182,7 @@ SnapField lets a user save form values such as name, email, phone, company, and 
 ### Storage justification on the privacy tab
 
 ```text
-The extension stores the user's own saved form values and settings locally in chrome.storage.local. Nothing is sent off the device.
+The extension stores saved form values locally. A random installation identifier and subscription status are processed for billing; Pocketflow processes payment details. The extension does not receive card numbers or send saved form values to the billing service.
 ```
 
 ---
@@ -193,16 +194,17 @@ No account or sign-in is needed.
 
 1. Install SnapField from the test package. The options page opens on first install with an example profile (six sample values).
 2. Optionally add or edit values in Options. Changes save automatically.
-3. Open any normal http:// or https:// page that has a form, for example a simple contact form on a test site, and click into a text field.
-4. Click the SnapField toolbar icon (or press Ctrl+Shift+Y on Windows/Linux, Command+Shift+Y on macOS). The "Insert target" bar shows the label of the focused field.
-5. Click a value card to fill that field, drag the card's handle onto another field, or click the copy icon. A toast confirms each fill.
-6. Right-click a value card to see Insert, Copy, and Manage fields.
-7. Click the small drag-window button in the popup header to open a window that stays open while dragging.
-8. Focus an empty field whose label matches a value in the active profile (for example "Company"). A chip offers Insert. Toggle suggestions in Options to turn this off.
-9. Right-click an editable field on a page, open the SnapField submenu, and pick a value.
-10. Open Options to add, rename, or delete profiles and fields, change theme and suggestions, export a JSON backup, import it, and use Reset SnapField.
+3. In Options, click **Start free trial** and grant the optional billing permission. Complete the Pocketflow test checkout and wait for the signed webhook to update subscription status; use **Refresh status** if needed.
+4. Open any normal http:// or https:// page that has a form, for example a simple contact form on a test site, and click into a text field.
+5. Click the SnapField toolbar icon (or press Ctrl+Shift+Y on Windows/Linux, Command+Shift+Y on macOS). The "Insert target" bar shows the label of the focused field.
+6. Click a value card to fill that field, drag the card's handle onto another field, or click the copy icon. A toast confirms each fill.
+7. Right-click a value card to see Insert, Copy, and Manage fields.
+8. Click the small drag-window button in the popup header to open a window that stays open while dragging.
+9. Focus an empty field whose label matches a value in the active profile (for example "Company"). A chip offers Insert. Toggle suggestions in Options to turn this off.
+10. Right-click an editable field on a page, open the SnapField submenu, and pick a value.
+11. Open Options to add, rename, or delete profiles and fields, change theme and suggestions, export a JSON backup, import it, and use Reset SnapField.
 
-On chrome:// pages, the Chrome Web Store, or the built-in PDF viewer, the popup explains that filling is unavailable and keeps copy and search usable. This is expected Chrome behavior, not a defect.
+The Pocketflow offer and backend must be configured for test mode before this checkout test. On chrome:// pages, the Chrome Web Store, or the built-in PDF viewer, the popup explains that filling is unavailable and keeps copy and search usable. This is expected Chrome behavior, not a defect.
 ```
 
 ---
@@ -210,7 +212,7 @@ On chrome:// pages, the Chrome Web Store, or the built-in PDF viewer, the popup 
 ## 8. Pre-submission checklist
 
 - [ ] Upload `dist/snapfield-1.0.0.zip` from `npm run build` (the ZIP contains only runtime files).
-- [ ] Confirm the uploaded package has version `1.0.0` and no host permissions.
+- [ ] Confirm the uploaded package has version `1.0.0` and only its single optional billing backend origin.
 - [ ] Host `PRIVACY.md` at a public HTTPS URL and fill in the publisher/contact placeholders.
 - [ ] Paste the short and detailed descriptions above.
 - [ ] Upload the four 1280 × 800 screenshots in order, plus the 440 × 280 small promo tile and the 1400 × 560 marquee tile.

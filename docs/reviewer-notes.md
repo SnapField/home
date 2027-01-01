@@ -21,6 +21,7 @@ options.html
 options.css
 options.js
 lib/common.js
+lib/billing.js
 icons/icon16.png
 icons/icon32.png
 icons/icon48.png
@@ -37,8 +38,9 @@ Tests, documentation, store images, and build scripts are not in the ZIP.
 | `activeTab` | Grants temporary access to the current tab when the user opens the popup, uses the context menu, or uses the keyboard command. `popup.js` finds the active normal-window tab, checks that the content script responds, and sends fill or drag messages. `background.js` uses the tab from the context-menu click. |
 | `scripting` | `popup.js` and `background.js` call `chrome.scripting.executeScript` to inject the bundled `content.js` into the current tab on demand, first with `allFrames: true` and then with a top-frame fallback when Chrome rejects a frame. |
 | `contextMenus` | `background.js` creates the **SnapField** submenu for `editable` fields and handles clicks. |
+| Optional host `https://billing-backend.thankslp05.workers.dev/*` | `lib/billing.js` calls the billing backend for checkout and entitlement status. Requested only after the user chooses the trial/subscription action. |
 
-No `tabs` permission is requested. No `host_permissions`, `optional_permissions`, `content_scripts`, `web_accessible_resources`, or `externally_connectable` entries exist. Chrome shows no "read and change your data on all websites" warning.
+No general website access is requested. No `host_permissions`, `optional_permissions`, `content_scripts`, `web_accessible_resources`, or `externally_connectable` entries exist. Chrome shows no "read and change your data on all websites" warning.
 
 ### Why `activeTab` is enough for the core flow
 
@@ -48,8 +50,8 @@ Headless browser automation cannot click the real toolbar icon, so the project's
 
 ## Remote code and network use
 
-- There are no `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `eval`, or `new Function` calls in the extension code.
-- No remote URLs are loaded by any page or script. The only `http://` string is the standard SVG namespace used with `createElementNS`.
+- `lib/billing.js` uses `fetch` only for the configured backend after the optional host permission is granted. There are no `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `eval`, or `new Function` calls.
+- No remote code is loaded; the extension contacts only its own billing API and opens Pocketflow-hosted checkout links.
 - The extension's Content Security Policy for extension pages is `script-src 'self'; object-src 'self'`.
 - `background.js` loads `lib/common.js` with `importScripts`, which is a local package file.
 - All HTML and CSS assets are local. Pages use external `<script src>` files; there are no inline scripts or inline event handler attributes.
@@ -57,17 +59,18 @@ Headless browser automation cannot click the real toolbar icon, so the project's
 ## Data flow
 
 1. The user enters values in the options page. `options.js` normalizes them through `SnapFieldCommon` and saves them to `chrome.storage.local` under `snapfieldData`.
-2. The popup reads the same key, shows the active profile, and asks the content script for the focused field (`SNAPFIELD_GET_CONTEXT`).
-3. When the user clicks a value, the popup sends `SNAPFIELD_FILL` with the selected value to the tab. When the user drags, it sends `SNAPFIELD_DRAG_START` with the value and places only `application/x-snapfield = "1"` in `dataTransfer`, so page scripts cannot read the value from the drag payload.
-4. The content script writes the value using the native value setter and dispatches `input` and `change` events. It reports success or a specific reason (no target, password field, file field, value too long, disabled field).
-5. For smart suggestions, the content script sends the focused field's label and hints to the service worker. The service worker matches it in memory against the active profile and returns at most one suggestion. Nothing is stored or sent outside the browser.
-6. The page context menu is built from stored values. Choosing an item sends the value to the frame that was right-clicked. If the frame's content script is missing, the service worker injects it and retries.
+2. On starting a trial, the extension stores a random installation UUID and sends only that ID to the billing backend. The backend uses a fixed Pocketflow offer and stores subscription status from signed webhook events.
+3. The popup reads the local key, shows the active profile, and asks the content script for the focused field (`SNAPFIELD_GET_CONTEXT`).
+4. When the user clicks a value, the popup sends `SNAPFIELD_FILL` with the selected value to the tab. When the user drags, it sends `SNAPFIELD_DRAG_START` with the value and places only `application/x-snapfield = "1"` in `dataTransfer`, so page scripts cannot read the value from the drag payload.
+5. The content script writes the value using the native value setter and dispatches `input` and `change` events. It reports success or a specific reason (no target, password field, file field, value too long, disabled field).
+6. For smart suggestions, the content script sends the focused field's label and hints to the service worker. The service worker matches it in memory against the active profile and returns at most one suggestion. Page labels and saved form values are never sent to the billing backend.
+7. Pocketflow sends signed subscription events to the backend, which verifies their signatures and stores subscription state. The extension asks the backend for status before allowing fills. The page context menu is available only while entitlement is active.
 
 Page text and field descriptions are never persisted. Stored data is written only when the user edits it, imports a backup, or resets.
 
 ## Security and privacy properties
 
-- **Local storage only.** `chrome.storage.local` is the sole data store. `chrome.storage.sync` is not used.
+- **Local form data.** `chrome.storage.local` stores profile values and the installation identifier. Subscription state is held by the billing backend; `chrome.storage.sync` is not used.
 - **No page access before invocation.** There is no manifest `content_scripts` entry. The content script is injected only into the tab the user invokes.
 - **Password and file fields are never filled.** `content.js` rejects them with an explicit message; they are also excluded from target detection.
 - **Read-only, disabled, hidden, and button-like inputs are not offered as targets.**
@@ -90,7 +93,7 @@ Page text and field descriptions are never persisted. Stored data is written onl
 
 ## Quick review test
 
-No account, login, or special test data is needed. The first-run example profile contains six values.
+No SnapField account or login is needed. The first-run example profile contains six values. The test backend and Pocketflow offer must be configured in test mode; reviewers can start the trial through the extension and refresh after the signed webhook arrives.
 
 1. Install the package and open the options page. Confirm profiles and fields are editable and **All changes saved** appears after edits.
 2. Open any normal `http://` or `https://` page with a form and focus a text field.
@@ -101,7 +104,7 @@ No account, login, or special test data is needed. The first-run example profile
 7. Focus an empty **Company** field on a page. Confirm the suggestion chip appears. Click **Insert**. Turn suggestions off in Options and confirm the chip no longer appears.
 8. Right-click an editable field, open **SnapField**, and choose a value.
 9. In Options, export a backup, import it, add/delete a profile and field, and use **Reset SnapField**.
-10. Open `chrome://extensions` and confirm the extension's requested permissions are only storage, activeTab, scripting, and contextMenus, with no site access.
+10. Open `chrome://extensions` and confirm the core permissions are storage, activeTab, scripting, and contextMenus. The billing origin is optional and requested only after the user starts billing.
 
 ## Known limitations
 

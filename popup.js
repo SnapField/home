@@ -6,7 +6,8 @@
  *   - as a small "drag window" (popup.html?mode=window) that stays open
  *     while the user drags a value onto the page
  *
- * Values are read from chrome.storage.local. Nothing is sent to a server.
+ * Form values are read from chrome.storage.local. Billing requests contain
+ * only a random installation ID and never include saved values.
  */
 (function initSnapFieldPopup() {
   'use strict';
@@ -44,6 +45,11 @@
     refreshTargetBtn: $('refreshTargetBtn'),
     fieldArea: $('fieldArea'),
     fieldList: $('fieldList'),
+    billingBanner: $('billingBanner'),
+    billingTitle: $('billingTitle'),
+    billingMessage: $('billingMessage'),
+    billingActionBtn: $('billingActionBtn'),
+    billingRefreshBtn: $('billingRefreshBtn'),
     emptyState: $('emptyState'),
     emptyTitle: $('emptyTitle'),
     emptyText: $('emptyText'),
@@ -73,6 +79,7 @@
     emptyAction: 'options',
     contextField: null,
     inserting: false,
+    entitlement: null,
     toastTimer: null,
     closeTimer: null
   };
@@ -129,6 +136,65 @@
       state.toastTimer = null;
       dom.toast.hidden = true;
     }, 2300);
+  }
+
+  function renderBillingStatus(status, error) {
+    state.entitlement = status;
+    if (error) {
+      dom.billingTitle.textContent = 'Could not verify subscription';
+      dom.billingMessage.textContent = 'Try refreshing. Form filling stays locked until verification works.';
+      dom.billingActionBtn.textContent = 'Try again';
+      dom.billingActionBtn.dataset.action = 'refresh';
+      return;
+    }
+
+    if (status.active) {
+      const trial = /trial/i.test(status.status);
+      dom.billingTitle.textContent = trial ? 'Your free trial is active' : 'Your subscription is active';
+      dom.billingMessage.textContent = trial
+        ? '7-day trial, then $5/month. Cancel anytime.'
+        : status.cancelAtPeriodEnd ? 'Subscription ends at the current billing period.' : '$5/month. Manage billing anytime.';
+      dom.billingActionBtn.textContent = status.portalUrl ? 'Manage billing' : 'Refresh';
+      dom.billingActionBtn.dataset.action = status.portalUrl ? 'portal' : 'refresh';
+      return;
+    }
+
+    dom.billingTitle.textContent = 'Start your 7-day free trial';
+    dom.billingMessage.textContent = 'Then $5/month. Cancel anytime.';
+    dom.billingActionBtn.textContent = 'Start free trial';
+    dom.billingActionBtn.dataset.action = 'checkout';
+  }
+
+  async function refreshBillingStatus() {
+    dom.billingRefreshBtn.disabled = true;
+    try {
+      const status = await globalThis.SnapFieldBilling.getStatus();
+      renderBillingStatus(status, null);
+      chrome.runtime.sendMessage({ type: 'SNAPFIELD_BILLING_REFRESH' }).catch(() => {});
+    } catch (error) {
+      renderBillingStatus(null, error);
+    } finally {
+      dom.billingRefreshBtn.disabled = false;
+    }
+  }
+
+  async function handleBillingAction() {
+    dom.billingActionBtn.disabled = true;
+    try {
+      const action = dom.billingActionBtn.dataset.action;
+      if (action === 'portal' && state.entitlement && state.entitlement.portalUrl) {
+        await globalThis.SnapFieldBilling.openPortal(state.entitlement.portalUrl);
+      } else if (action === 'refresh') {
+        await refreshBillingStatus();
+      } else {
+        await globalThis.SnapFieldBilling.startCheckout();
+        showToast('Checkout opened in a new tab.');
+      }
+    } catch (error) {
+      showToast(error.message || 'Billing action failed. Try again.', true);
+    } finally {
+      dom.billingActionBtn.disabled = false;
+    }
   }
 
   /** Draw attention to the target bar when no field can be filled. */
@@ -663,6 +729,12 @@
 
     state.inserting = true;
     try {
+      const entitlement = await globalThis.SnapFieldBilling.getStatus();
+      renderBillingStatus(entitlement, null);
+      if (!entitlement.active) {
+        showToast('Start a free trial or subscribe to fill forms.', true);
+        return;
+      }
       const result = await fillActive(field);
       if (result && result.ok) {
         state.targetField = { label: result.fieldLabel || C.displayFieldLabel(field) };
@@ -682,6 +754,9 @@
         showToast(result && result.message ? result.message : 'Could not fill that field.', true);
         shakeTargetBar();
       }
+    } catch (error) {
+      renderBillingStatus(null, error);
+      showToast('Could not verify your subscription. Filling is disabled.', true);
     } finally {
       state.inserting = false;
     }
@@ -719,6 +794,19 @@
    * so the page never sees the saved value in the drag payload.
    */
   async function armPageDrag(field) {
+    try {
+      const entitlement = await globalThis.SnapFieldBilling.getStatus();
+      renderBillingStatus(entitlement, null);
+      if (!entitlement.active) {
+        showToast('Start a free trial or subscribe to fill forms.', true);
+        return;
+      }
+    } catch (error) {
+      renderBillingStatus(null, error);
+      showToast('Could not verify your subscription. Filling is disabled.', true);
+      return;
+    }
+
     const tabId = state.targetTabId;
     if (!Number.isInteger(tabId)) return;
 
@@ -910,6 +998,12 @@
    * --------------------------------------------------------------------- */
 
   function bindEvents() {
+    dom.billingActionBtn.addEventListener('click', () => {
+      void handleBillingAction();
+    });
+    dom.billingRefreshBtn.addEventListener('click', () => {
+      void refreshBillingStatus();
+    });
     dom.profileSelect.addEventListener('change', () => {
       void setActiveProfile(dom.profileSelect.value);
     });
@@ -1005,6 +1099,7 @@
     updateTargetUI();
     void renderShortcut();
     await loadData();
+    await refreshBillingStatus();
     await initTarget();
   }
 

@@ -39,7 +39,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="privacy-pill" title="Values stay in this browser. SnapField makes no network requests.">
+        <span class="privacy-pill" title="Saved values stay on this device. Billing status is checked securely.">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
           <span>Local only</span>
         </span>
@@ -67,6 +67,17 @@
         <button class="search-clear" id="clearSearchBtn" type="button" aria-label="Clear search" title="Clear search" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
+      </div>
+    </section>
+
+    <section class="billing-banner" id="billingBanner" aria-live="polite">
+      <div class="billing-copy">
+        <strong id="billingTitle">Start your 7-day free trial</strong>
+        <span id="billingMessage">Then $5/month. Cancel anytime.</span>
+      </div>
+      <div class="billing-actions">
+        <button class="btn btn-primary" id="billingActionBtn" type="button">Start free trial</button>
+        <button class="link-btn" id="billingRefreshBtn" type="button">Refresh</button>
       </div>
     </section>
 
@@ -147,6 +158,7 @@
   </div>
 
   <script src="lib/common.js"></script>
+  <script src="lib/billing.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

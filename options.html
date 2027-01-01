@@ -47,7 +47,7 @@
           <span class="save-dot" aria-hidden="true"></span>
           <span id="saveStatusText">All changes saved</span>
         </div>
-        <span class="privacy-pill" title="Values stay in this browser. SnapField makes no network requests.">
+        <span class="privacy-pill" title="Saved values stay on this device. Billing status is checked securely.">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
           <span>Local only</span>
         </span>
@@ -77,6 +77,10 @@
           <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
           <span>Profile &amp; values</span>
         </a>
+        <a href="#billing-section">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <span>Subscription</span>
+        </a>
         <a href="#preferences-section">
           <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>
           <span>Preferences</span>
@@ -93,12 +97,27 @@
         </div>
         <div>
           <strong>Private by design</strong>
-          <p>Your values stay in this browser. SnapField has no servers, no accounts, and no analytics.</p>
+          <p>Saved values stay in this browser. Billing stores only your installation ID and subscription status. No analytics.</p>
         </div>
       </div>
     </aside>
 
     <main class="content">
+      <section class="card billing-card" id="billing-section" aria-labelledby="billingHeading">
+        <div class="kicker-row"><span class="eyebrow">Subscription</span></div>
+        <div class="section-heading">
+          <div>
+            <h2 id="billingHeading">SnapField Pro</h2>
+            <p id="billingMessage">7 days free, then $5/month. Cancel anytime.</p>
+            <p class="inline-error" id="billingError" role="alert" hidden></p>
+          </div>
+          <div class="billing-actions">
+            <button class="btn btn-primary" id="billingActionBtn" type="button">Start free trial</button>
+            <button class="btn btn-secondary" id="billingRefreshBtn" type="button">Refresh status</button>
+          </div>
+        </div>
+      </section>
+
       <!-- Profile editor -->
       <section class="card editor-card" id="profile-section" aria-labelledby="editorHeading">
         <div class="kicker-row">
@@ -278,7 +297,7 @@
 
       <footer class="page-footer">
         <span>SnapField 1.0.0 &middot; Manifest V3</span>
-        <span>No accounts &middot; No analytics &middot; No network requests</span>
+        <span>No account &middot; Values stay on device &middot; Billing status verified securely</span>
       </footer>
     </main>
   </div>
@@ -301,6 +320,7 @@
   <div class="page-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="lib/common.js"></script>
+  <script src="lib/billing.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

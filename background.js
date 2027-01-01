@@ -7,19 +7,36 @@
  *   3. Answer label-matching requests from content scripts.
  *   4. Tell other frames to forget their old focus when a new field is focused.
  *
- * There are no network requests in this file. Values are read from
- * chrome.storage.local only when the user invokes an action.
+ * Saved values are read from chrome.storage.local. Subscription status is
+ * checked with the billing backend before filling is allowed.
  */
 'use strict';
 
 importScripts('lib/common.js');
+importScripts('lib/billing.js');
 
 const C = self.SnapFieldCommon;
+const Billing = self.SnapFieldBilling;
 
 /** IDs used by chrome.contextMenus. */
 const MENU_ROOT_ID = 'snapfield-root';
 const MENU_OPEN_OPTIONS_ID = 'snapfield-open-options';
 const MENU_FIELD_PREFIX = 'sf:';
+const ENTITLEMENT_CACHE_MS = 15_000;
+
+let cachedEntitlement = null;
+let entitlementCheckedAt = 0;
+
+async function checkEntitlement(forceRefresh) {
+  if (!forceRefresh && cachedEntitlement && Date.now() - entitlementCheckedAt < ENTITLEMENT_CACHE_MS) {
+    return cachedEntitlement;
+  }
+  cachedEntitlement = null;
+  const entitlement = await Billing.getStatus();
+  cachedEntitlement = entitlement;
+  entitlementCheckedAt = Date.now();
+  return entitlement;
+}
 
 /** Files injected on demand through the activeTab permission. */
 const CONTENT_FILES = ['lib/common.js', 'content.js'];
@@ -69,6 +86,19 @@ let menuRebuildTimer = null;
  * added to each item title.
  */
 async function buildContextMenus() {
+  let entitlement;
+  try {
+    entitlement = await checkEntitlement(false);
+  } catch (error) {
+    await removeAllMenus();
+    warn('Subscription status could not be verified; context-menu filling is disabled.', error && error.message);
+    return;
+  }
+  if (!entitlement.active) {
+    await removeAllMenus();
+    return;
+  }
+
   const data = await C.ensureData();
 
   // Build the list before touching the existing menu so a storage error
@@ -301,6 +331,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
   void (async () => {
     try {
+      const entitlement = await checkEntitlement(true);
+      if (!entitlement.active) {
+        await notifyTab(tabId, 'An active SnapField trial or subscription is required to fill forms.', 'error');
+        return;
+      }
+
       // Always read fresh data: the menu may have been built before an edit.
       const data = await C.ensureData();
       const profile = data.profiles.find((candidate) => candidate.id === profileId);
@@ -332,6 +368,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
  */
 async function handleSuggestionRequest(message, sendResponse) {
   try {
+    const entitlement = await checkEntitlement(false);
+    if (!entitlement.active) {
+      sendResponse({ ok: true, suggestion: null });
+      return;
+    }
+
     const data = await C.ensureData();
 
     if (!data.settings.smartSuggestions) {
@@ -393,6 +435,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true; // Keep the message channel open for the async response.
   }
 
+  if (message.type === 'SNAPFIELD_BILLING_REFRESH') {
+    cachedEntitlement = null;
+    void queueMenuRebuild().then(() => sendResponse({ ok: true }));
+    return true;
+  }
+
   return undefined;
 });
 
@@ -432,6 +480,16 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== 'local') return;
   if (!Object.prototype.hasOwnProperty.call(changes, C.STORAGE_KEY)) return;
   scheduleMenuRebuild();
+});
+
+chrome.permissions.onAdded.addListener(() => {
+  cachedEntitlement = null;
+  void queueMenuRebuild();
+});
+
+chrome.permissions.onRemoved.addListener(() => {
+  cachedEntitlement = null;
+  void queueMenuRebuild();
 });
 
 // Clear an old error badge when the tab starts loading a new page.

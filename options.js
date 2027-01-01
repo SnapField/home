@@ -2,8 +2,8 @@
  * SnapField - Options page logic
  * ---------------------------------------------------------------------------
  * Manages profiles, unlimited custom fields, appearance, smart suggestions,
- * JSON export/import, and reset. Every change is saved to
- * chrome.storage.local; there are no network requests in this file.
+ * JSON export/import, and reset. Form data is saved to chrome.storage.local;
+ * billing requests are handled separately by lib/billing.js.
  */
 (function initSnapFieldOptions() {
   'use strict';
@@ -54,7 +54,11 @@
     confirmMessage: $('confirmMessage'),
     confirmCancel: $('confirmCancel'),
     confirmOk: $('confirmOk'),
-    toast: $('toast')
+    toast: $('toast'),
+    billingMessage: $('billingMessage'),
+    billingError: $('billingError'),
+    billingActionBtn: $('billingActionBtn'),
+    billingRefreshBtn: $('billingRefreshBtn')
   };
 
   /** Accent colors cycled through profile avatars. */
@@ -70,6 +74,7 @@
     confirmAction: null,
     toastTimer: null
   };
+  let entitlement = null;
 
   /* -----------------------------------------------------------------------
    * Small helpers
@@ -107,6 +112,61 @@
       state.toastTimer = null;
       dom.toast.hidden = true;
     }, 2700);
+  }
+
+  function renderBillingStatus(status, error) {
+    entitlement = status;
+    dom.billingError.hidden = !error;
+    dom.billingError.textContent = error
+      ? 'Could not verify your subscription. Form filling stays locked until verification works.'
+      : '';
+
+    if (error) {
+      dom.billingMessage.textContent = 'Subscription status is unavailable.';
+      dom.billingActionBtn.textContent = 'Try again';
+      dom.billingActionBtn.dataset.action = 'refresh';
+    } else if (status.active) {
+      const trial = /trial/i.test(status.status);
+      dom.billingMessage.textContent = trial
+        ? 'Your 7-day free trial is active. It renews at $5/month unless canceled.'
+        : status.cancelAtPeriodEnd ? 'Your subscription remains active through the current billing period.' : 'Your $5/month subscription is active.';
+      dom.billingActionBtn.textContent = status.portalUrl ? 'Manage billing' : 'Refresh status';
+      dom.billingActionBtn.dataset.action = status.portalUrl ? 'portal' : 'refresh';
+    } else {
+      dom.billingMessage.textContent = '7 days free, then $5/month. Cancel anytime.';
+      dom.billingActionBtn.textContent = 'Start free trial';
+      dom.billingActionBtn.dataset.action = 'checkout';
+    }
+  }
+
+  async function refreshBillingStatus() {
+    dom.billingRefreshBtn.disabled = true;
+    try {
+      renderBillingStatus(await globalThis.SnapFieldBilling.getStatus(), null);
+      chrome.runtime.sendMessage({ type: 'SNAPFIELD_BILLING_REFRESH' }).catch(() => {});
+    } catch (error) {
+      renderBillingStatus(null, error);
+    } finally {
+      dom.billingRefreshBtn.disabled = false;
+    }
+  }
+
+  async function handleBillingAction() {
+    dom.billingActionBtn.disabled = true;
+    try {
+      if (dom.billingActionBtn.dataset.action === 'portal' && entitlement && entitlement.portalUrl) {
+        await globalThis.SnapFieldBilling.openPortal(entitlement.portalUrl);
+      } else if (dom.billingActionBtn.dataset.action === 'refresh') {
+        await refreshBillingStatus();
+      } else {
+        await globalThis.SnapFieldBilling.startCheckout();
+        showToast('Checkout opened in a new tab.');
+      }
+    } catch (error) {
+      showToast(error.message || 'Billing action failed. Try again.', true);
+    } finally {
+      dom.billingActionBtn.disabled = false;
+    }
   }
 
   /** Update the header save indicator. */
@@ -914,6 +974,12 @@
    * --------------------------------------------------------------------- */
 
   function bindEvents() {
+    dom.billingActionBtn.addEventListener('click', () => {
+      void handleBillingAction();
+    });
+    dom.billingRefreshBtn.addEventListener('click', () => {
+      void refreshBillingStatus();
+    });
     dom.addProfileBtn.addEventListener('click', addProfile);
     dom.addFieldBtn.addEventListener('click', addField);
     dom.addFirstFieldBtn.addEventListener('click', addField);
@@ -1033,6 +1099,7 @@
     applyTheme(state.data.settings.theme);
     renderAll();
     setSaveStatus('saved');
+    await refreshBillingStatus();
     void renderShortcut();
     handleInitialHash();
   }

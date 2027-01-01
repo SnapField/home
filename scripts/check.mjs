@@ -15,8 +15,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const RUNTIME_JS = ['background.js', 'content.js', 'popup.js', 'options.js', 'lib/common.js'];
-const RUNTIME_TEXT = ['manifest.json', 'background.js', 'content.js', 'popup.html', 'popup.css', 'popup.js', 'options.html', 'options.css', 'options.js', 'lib/common.js'];
+const RUNTIME_JS = ['background.js', 'content.js', 'popup.js', 'options.js', 'lib/common.js', 'lib/billing.js'];
+const RUNTIME_NO_NETWORK = RUNTIME_JS.filter((file) => file !== 'lib/billing.js');
+const RUNTIME_TEXT = ['manifest.json', 'background.js', 'content.js', 'popup.html', 'popup.css', 'popup.js', 'options.html', 'options.css', 'options.js', 'lib/common.js', 'lib/billing.js'];
 
 let failures = 0;
 function ok(message) {
@@ -70,9 +71,10 @@ if (manifest) {
 
   const permissions = Array.isArray(manifest.permissions) ? [...manifest.permissions].sort() : [];
   expect(JSON.stringify(permissions) === JSON.stringify(['activeTab', 'contextMenus', 'scripting', 'storage']), 'permissions are exactly activeTab, contextMenus, scripting, storage');
+  expect(JSON.stringify(manifest.optional_host_permissions || []) === JSON.stringify(['https://billing-backend.thankslp05.workers.dev/*']), 'only the billing backend is requested as an optional host permission');
 
   const forbiddenKeys = [
-    'host_permissions', 'optional_permissions', 'optional_host_permissions', 'content_scripts',
+    'host_permissions', 'optional_permissions', 'content_scripts',
     'web_accessible_resources', 'externally_connectable', 'update_url', 'key', 'chrome_url_overrides',
     'sandbox', 'declarative_net_request', 'oauth2', 'nativeMessaging'
   ];
@@ -134,23 +136,28 @@ const forbiddenApis = [
   { pattern: /\beval\s*\(/, label: 'eval()' },
   { pattern: /new\s+Function\b/, label: 'new Function' }
 ];
-for (const file of RUNTIME_JS) {
+for (const file of RUNTIME_NO_NETWORK) {
   const source = readText(file);
   for (const { pattern, label } of forbiddenApis) {
     expect(!pattern.test(source), `${file} does not use ${label}`);
   }
 }
 
-const allowedUrlPrefixes = ['http://www.w3.org/2000/svg'];
+const allowedUrlPrefixes = [
+  'http://www.w3.org/2000/svg',
+  'https://billing-backend.thankslp05.workers.dev'
+];
 for (const file of RUNTIME_TEXT) {
   const source = readText(file);
   const urls = source.match(/https?:\/\/[^\s"'`)]+/g) || [];
   const remote = urls.filter((url) => !allowedUrlPrefixes.some((prefix) => url.startsWith(prefix)));
-  expect(remote.length === 0, `${file} has no remote URLs${remote.length ? `: ${remote.join(', ')}` : ''}`);
+  expect(remote.length === 0, `${file} references only approved remote URLs${remote.length ? `: ${remote.join(', ')}` : ''}`);
 }
 
 expect(/importScripts\('lib\/common\.js'\)/.test(readText('background.js')), 'background.js imports lib/common.js locally');
+expect(/importScripts\('lib\/billing\.js'\)/.test(readText('background.js')), 'background.js imports lib/billing.js locally');
 expect(exists('lib/common.js'), 'shared library lib/common.js exists');
+expect(exists('lib/billing.js'), 'billing client lib/billing.js exists');
 
 console.log('\nHTML references and inline code');
 
@@ -171,6 +178,7 @@ for (const htmlFile of ['popup.html', 'options.html']) {
     expect(exists(ref), `${htmlFile} asset exists: ${ref}`);
   }
   expect(refs.some((ref) => ref === 'lib/common.js'), `${htmlFile} loads lib/common.js`);
+  expect(refs.some((ref) => ref === 'lib/billing.js'), `${htmlFile} loads lib/billing.js`);
 }
 
 console.log('\nStore assets');

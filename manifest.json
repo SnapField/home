@@ -11,6 +11,9 @@
     "scripting",
     "contextMenus"
   ],
+  "optional_host_permissions": [
+    "https://billing-backend.thankslp05.workers.dev/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },

@@ -845,6 +845,16 @@ kbd {
   background: var(--surface-soft);
 }
 
+.billing-card .section-heading {
+  align-items: center;
+}
+
+.billing-card .billing-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
 .privacy-note-icon {
   display: flex;
   align-items: center;
