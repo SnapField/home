@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SnapField — Fill forms by drag and drop, privately</title>
-  <meta name="description" content="SnapField is a privacy-first Chrome extension that fills web forms from saved values by drag and drop, click, or right-click. No account, no servers, no network requests.">
+  <meta name="description" content="SnapField is a private Chrome extension that fills web forms from saved values by drag and drop, click, or right-click. Start with a 7-day trial, then $5/month.">
   <meta name="theme-color" content="#fbfbfe">
   <link rel="canonical" href="https://snapfield.github.io/home/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SnapField — Fill any form. Keep your data.">
-  <meta property="og:description" content="Fill web forms from saved values by drag and drop. Everything stays in your browser: no account, no servers, no network requests.">
+  <meta property="og:description" content="Fill web forms from saved values by drag and drop. Your form data stays on your device, with a 7-day trial and $5/month subscription.">
   <meta property="og:url" content="https://snapfield.github.io/home/">
   <meta property="og:image" content="https://snapfield.github.io/home/assets/promo-marquee-1400x560.png">
   <meta property="og:image:width" content="1400">
@@ -68,9 +68,9 @@
         <a class="icon-link" href="https://github.com/SnapField/home" aria-label="SnapField on GitHub" title="SnapField on GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/SnapField/home/releases/download/v1.0.0/snapfield-1.0.0.zip">
+        <a class="btn btn-primary btn-sm" href="dist/snapfield-1.2.0.zip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-          <span>Download <span class="btn-version">v1.0.0</span></span>
+          <span>Download <span class="btn-version">v1.2.0</span></span>
         </a>
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -88,9 +88,9 @@
           <h1>Fill any form.<br><span class="grad">Keep your data.</span></h1>
           <p class="lede">Save the details you type again and again. Drop them into any web form by drag and drop, a click, or a right-click. Everything stays on this device.</p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="https://github.com/SnapField/home/releases/download/v1.0.0/snapfield-1.0.0.zip">
+            <a class="btn btn-primary btn-lg" href="dist/snapfield-1.2.0.zip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-              Download v1.0.0
+              Download v1.2.0
             </a>
             <a class="btn btn-ghost btn-lg" href="https://github.com/SnapField/home">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
@@ -99,8 +99,8 @@
           </div>
           <ul class="hero-points" aria-label="At a glance">
             <li>No account</li>
-            <li>No servers</li>
-            <li>No network requests</li>
+            <li>7-day free trial</li>
+            <li>$5/month after trial</li>
             <li>Chrome 116+</li>
           </ul>
         </div>
@@ -122,11 +122,11 @@
           </div>
           <div class="trust-item">
             <span class="trust-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
-            <div><strong>Zero network requests</strong><span>No servers, analytics, telemetry, or remote code.</span></div>
+            <div><strong>Secure billing</strong><span>Subscription status is checked from a server; saved form values stay local.</span></div>
           </div>
           <div class="trust-item">
             <span class="trust-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg></span>
-            <div><strong>Four permissions only</strong><span>No host access, no tabs, no cookies, no clipboard read.</span></div>
+            <div><strong>Optional billing permission</strong><span>Four core permissions plus billing access only when you opt in.</span></div>
           </div>
           <div class="trust-item">
             <span class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></span>
@@ -218,14 +218,14 @@
         <div class="privacy-copy">
           <p class="eyebrow eyebrow-dark"><span class="dot"></span> Privacy by design</p>
           <h2>Your data.<br><span class="grad-mint">Your browser.</span></h2>
-          <p class="privacy-lede">SnapField has no servers, no accounts, and no analytics. Your values stay in your browser's local extension storage until you remove them.</p>
+          <p class="privacy-lede">SnapField stores form profiles and values in your browser. It uses a billing service only to verify a 7-day trial or $5/month subscription—never your saved form data.</p>
           <ul class="check-list">
             <li><span class="check-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Local-only Chrome storage</li>
-            <li><span class="check-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> No network requests and no remote code</li>
+            <li><span class="check-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Billing verification without sending saved form values</li>
             <li><span class="check-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Export, import, or erase your data any time</li>
             <li><span class="check-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Never fills password or file inputs</li>
           </ul>
-          <a class="link-light" href="https://github.com/SnapField/home/blob/main/PRIVACY.md">Read the privacy policy <span aria-hidden="true">→</span></a>
+          <a class="link-light" href="https://github.com/SnapField/home/blob/deploy/supabase-billing/PRIVACY.md">Read the privacy policy <span aria-hidden="true">→</span></a>
         </div>
         <div class="privacy-visual">
           <figure class="shot shot-dark">
@@ -240,8 +240,8 @@
       <div class="wrap perm-grid">
         <div class="perm-copy">
           <p class="eyebrow">Permissions</p>
-          <h2>Only four permissions. No host access.</h2>
-          <p>SnapField asks for the minimum Chrome allows. It does not request <code>tabs</code>, <code>host_permissions</code>, <code>webRequest</code>, <code>cookies</code>, or <code>clipboardRead</code>. It has no always-on content script, so it does nothing on a page until you open the popup, use the page menu, or press the shortcut.</p>
+          <h2>Four core permissions. One optional billing permission.</h2>
+          <p>SnapField asks for the minimum Chrome permissions needed to fill fields. It does not request <code>tabs</code>, <code>host_permissions</code>, <code>webRequest</code>, <code>cookies</code>, or <code>clipboardRead</code>. It also requests billing-server access only when you choose to start a trial or manage a subscription.</p>
           <p class="fine">Values are stored as plain text in local extension storage. Standard Chrome extension storage is not encrypted. Treat your browser profile like any other local file, and use the built-in export to keep a backup.</p>
         </div>
         <ul class="perm-list">
@@ -271,7 +271,7 @@
         <div class="section-head center">
           <p class="eyebrow">Install</p>
           <h2>Up and running in under a minute.</h2>
-          <p class="section-lede">SnapField 1.0.0 is a direct download from GitHub. It is not on the Chrome Web Store yet.</p>
+          <p class="section-lede">SnapField 1.2.0 is a direct download with a 7-day free trial. It is not on the Chrome Web Store yet.</p>
         </div>
         <ol class="steps">
           <li class="step">
@@ -291,16 +291,16 @@
           </li>
         </ol>
         <div class="install-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/SnapField/home/releases/download/v1.0.0/snapfield-1.0.0.zip">
+          <a class="btn btn-primary btn-lg" href="dist/snapfield-1.2.0.zip">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-            Download SnapField 1.0.0 (.zip)
+            Download SnapField 1.2.0 (.zip)
           </a>
           <a class="btn btn-ghost btn-lg" href="https://github.com/SnapField/home#install-the-unpacked-extension">
             Read the full setup guide
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
-        <p class="install-meta">ZIP size 82 KB · Chrome 116 or newer · Shortcut Ctrl+Shift+Y on Windows and Linux, Command+Shift+Y on macOS</p>
+        <p class="install-meta">ZIP size 85 KB · Chrome 116 or newer · 7-day trial, then $5/month · Shortcut Ctrl+Shift+Y on Windows and Linux, Command+Shift+Y on macOS</p>
       </div>
     </section>
 
@@ -314,7 +314,7 @@
         <div class="faq-list">
           <details open>
             <summary>Does SnapField send my data anywhere?</summary>
-            <p>No. There is no server, account, analytics, or telemetry. Profiles, values, and settings are stored in one key in <code>chrome.storage.local</code> on this device. The extension makes no network requests and loads no remote code.</p>
+            <p>No. Saved profiles, values, and settings stay in <code>chrome.storage.local</code> on this device. A random installation ID and subscription status are sent only to the billing backend when you start or refresh billing. The extension never sends saved form values and loads no remote code.</p>
           </details>
           <details>
             <summary>Will it work on every website?</summary>
@@ -333,12 +333,16 @@
             <p>Yes. The options page can export a JSON backup and import it later. Import checks the file first, shows a summary, and replaces your current data only after you confirm. <strong>Reset SnapField</strong> erases everything and brings back the example profile.</p>
           </details>
           <details>
+            <summary>How does the trial and subscription work?</summary>
+            <p>The Pocketflow offer provides 7 days free, then $5 per month. SnapField checks the server-verified subscription status before allowing fills. Cancel or manage the subscription through the Pocketflow billing portal.</p>
+          </details>
+          <details>
             <summary>Is SnapField on the Chrome Web Store?</summary>
-            <p>Not yet. Version 1.0.0 is available now as a direct ZIP download from GitHub Releases. Load it unpacked in Chrome using the steps above. The source code, privacy policy, store images, and listing drafts are all in the repository.</p>
+            <p>Not yet. Version 1.2.0 is available now as a direct ZIP download. Load it unpacked in Chrome using the steps above. The source code, privacy policy, store images, and listing drafts are all in the repository.</p>
           </details>
           <details>
             <summary>Is SnapField for children?</summary>
-            <p>SnapField is a general-purpose tool for a general audience and is not directed to children under 13. It shows no ads, makes no network requests, and keeps no data on a server. In the EEA and the UK, children below the age of digital consent in their country should use SnapField only with the agreement of a parent or guardian. Parents and guardians can erase all saved values at any time with <strong>Reset SnapField</strong> in the options page, or by removing the extension.</p>
+            <p>SnapField is a general-purpose tool for a general audience and is not directed to children under 13. It shows no ads. Saved values remain on the device, while billing data is processed by Supabase and Pocketflow. In the EEA and the UK, children below the age of digital consent in their country should use SnapField only with the agreement of a parent or guardian.</p>
           </details>
         </div>
       </div>
@@ -353,9 +357,9 @@
             <p>Download SnapField and fill your next form in one drag.</p>
           </div>
           <div class="cta-row">
-            <a class="btn btn-light btn-lg" href="https://github.com/SnapField/home/releases/download/v1.0.0/snapfield-1.0.0.zip">
+            <a class="btn btn-light btn-lg" href="dist/snapfield-1.2.0.zip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-              Download v1.0.0
+              Download v1.2.0
             </a>
             <a class="btn btn-outline-light btn-lg" href="https://github.com/SnapField/home">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
@@ -387,16 +391,16 @@
         <div class="footer-col">
           <h3>Resources</h3>
           <a href="https://github.com/SnapField/home">GitHub repository</a>
-          <a href="https://github.com/SnapField/home/releases/tag/v1.0.0">Release v1.0.0</a>
+          <a href="dist/snapfield-1.2.0.zip">Download v1.2.0</a>
           <a href="https://github.com/SnapField/home#install-the-unpacked-extension">Setup guide</a>
           <a href="https://github.com/SnapField/home/issues">Report an issue</a>
           <a href="mailto:thankslp05@gmail.com">Email support</a>
         </div>
         <div class="footer-col">
           <h3>Trust</h3>
-          <a href="https://github.com/SnapField/home/blob/main/PRIVACY.md">Privacy policy</a>
-          <a href="https://github.com/SnapField/home/blob/main/docs/reviewer-notes.md">Reviewer notes</a>
-          <a href="https://github.com/SnapField/home/blob/main/docs/store-listing.md">Store listing draft</a>
+          <a href="https://github.com/SnapField/home/blob/deploy/supabase-billing/PRIVACY.md">Privacy policy</a>
+          <a href="https://github.com/SnapField/home/blob/deploy/supabase-billing/docs/reviewer-notes.md">Reviewer notes</a>
+          <a href="https://github.com/SnapField/home/blob/deploy/supabase-billing/docs/store-listing.md">Store listing draft</a>
         </div>
       </div>
       <div class="footer-bottom">
