@@ -65,7 +65,7 @@ SnapField does not:
 
 When you start checkout or refresh billing status, the extension contacts the SnapField billing backend. It sends a random installation identifier, not your saved form data. The backend creates a Pocketflow-hosted checkout session and receives signed subscription status events from Pocketflow. The backend stores the installation identifier, Pocketflow subscription reference, subscription state, event identifiers, and (when provided) a Pocketflow billing-portal URL. Pocketflow processes checkout, payment details, recurring charges, and renewals under its own privacy terms. SnapField does not receive your card number.
 
-The backend runs as a Vercel serverless service and stores subscription records in Vercel KV. These records are retained while needed to manage and verify subscriptions; contact SnapField to request access or deletion. The extension checks this service before allowing form filling. If status cannot be verified, form filling remains disabled. Copying, editing, and exporting locally stored data remain available.
+The backend runs as a Supabase Edge Function and stores subscription records in the project's Supabase Postgres database. These records are retained while needed to manage and verify subscriptions; contact SnapField to request access or deletion. The extension checks this service before allowing form filling. If status cannot be verified, form filling remains disabled. Copying, editing, and exporting locally stored data remain available.
 
 These commitments apply to all information obtained through the extension and are consistent with the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
@@ -81,7 +81,7 @@ These commitments apply to all information obtained through the extension and ar
 
 If the GDPR or the UK GDPR applies to SnapField, this is how we handle it:
 
-- We do not receive or keep your saved form values on any server. Billing records associated with a random installation identifier are processed by our Vercel-hosted billing backend; Pocketflow processes payment and subscription data.
+- We do not receive or keep your saved form values on any server. Billing records associated with a random installation identifier are processed by our Supabase-hosted billing backend; Pocketflow processes payment and subscription data.
 - The extension stores and uses your values only to do what you ask: save them, show them to you, and fill a field you choose. Under the GDPR and the UK GDPR, this is processing needed to provide the service you request (Article 6(1)(b)).
 - We do not use your data for advertising, profiling, or any other purpose.
 - If you send us a message (for example, in a GitHub issue), we use it only to answer you and to fix the issue. GitHub hosts that discussion under its own privacy statement. Do not post personal data in a public issue.
@@ -109,13 +109,13 @@ SnapField requests four core permissions and one optional billing host permissio
 | `activeTab` | Allow access to the current tab only when you invoke SnapField. This lets the extension inspect the focused field and fill it. Access ends when you navigate away or close the tab. |
 | `scripting` | Inject the form-filling script into the active tab on demand. |
 | `contextMenus` | Add the SnapField submenu when you right-click an editable form field. |
-| Optional host `https://billing-backend.thankslp05.workers.dev/*` | Contact the billing backend to start checkout or verify subscription status. Chrome asks for this permission only when you choose the trial/subscription action. |
+| Optional host `https://fccoquosjbxrripjozql.supabase.co/*` | Contact the billing backend to start checkout or verify subscription status. Chrome asks for this permission only when you choose the trial/subscription action. |
 
 SnapField does not request general website access, `tabs`, `cookies`, `history`, `webRequest`, or other browsing permissions.
 
 ## 10. Data sharing and disclosure
 
-SnapField does not transmit saved form values. Billing requests and subscription records are processed by the SnapField billing backend hosted on Vercel, while Pocketflow handles checkout, payment details, recurring billing, and subscription webhooks. SnapField does not sell personal information or share it for targeted advertising.
+SnapField does not transmit saved form values. Billing requests and subscription records are processed by the SnapField billing backend hosted on Supabase, while Pocketflow handles checkout, payment details, recurring billing, and subscription webhooks. SnapField does not sell personal information or share it for targeted advertising.
 
 Your browser or device provider may process data according to its own policies. Chrome may keep extension storage as part of your local browser profile and may include extension data in browser backups or sync features you enable at the browser level.
 
@@ -147,7 +147,7 @@ SnapField is designed to reduce risk: it uses the minimum permissions needed for
 
 ## 14. International users and EU and UK representation
 
-Saved form values stay on your device. Billing identifiers and subscription records may be processed by Vercel and Pocketflow in the regions where their services operate. See their privacy terms for details. The project is run from outside the EEA and the UK. It has not appointed an EU or UK data protection representative. If you use a managed browser profile whose administrator controls extension data, that administrator's policies may apply.
+Saved form values stay on your device. Billing identifiers and subscription records may be processed by Supabase and Pocketflow in the regions where their services operate. See their privacy terms for details. The project is run from outside the EEA and the UK. It has not appointed an EU or UK data protection representative. If you use a managed browser profile whose administrator controls extension data, that administrator's policies may apply.
 
 ## 15. Changes to this policy
 

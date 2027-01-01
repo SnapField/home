@@ -38,7 +38,7 @@ Tests, documentation, store images, and build scripts are not in the ZIP.
 | `activeTab` | Grants temporary access to the current tab when the user opens the popup, uses the context menu, or uses the keyboard command. `popup.js` finds the active normal-window tab, checks that the content script responds, and sends fill or drag messages. `background.js` uses the tab from the context-menu click. |
 | `scripting` | `popup.js` and `background.js` call `chrome.scripting.executeScript` to inject the bundled `content.js` into the current tab on demand, first with `allFrames: true` and then with a top-frame fallback when Chrome rejects a frame. |
 | `contextMenus` | `background.js` creates the **SnapField** submenu for `editable` fields and handles clicks. |
-| Optional host `https://billing-backend.thankslp05.workers.dev/*` | `lib/billing.js` calls the billing backend for checkout and entitlement status. Requested only after the user chooses the trial/subscription action. |
+| Optional host `https://fccoquosjbxrripjozql.supabase.co/*` | `lib/billing.js` calls the billing backend for checkout and entitlement status. Requested only after the user chooses the trial/subscription action. |
 
 No general website access is requested. No `host_permissions`, `optional_permissions`, `content_scripts`, `web_accessible_resources`, or `externally_connectable` entries exist. Chrome shows no "read and change your data on all websites" warning.
 

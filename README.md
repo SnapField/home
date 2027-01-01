@@ -44,7 +44,7 @@ Store images:
 ## Features
 
 - **Local-only form data.** Profiles, values, and settings live in `chrome.storage.local` under one key, `snapfieldData`. No form data is sent to SnapField's billing service. There are no analytics, telemetry, or remote code.
-- **Optional billing.** Start a 7-day free trial followed by $5/month. Pocketflow-hosted checkout handles recurring payments; a separate Vercel backend verifies signed subscription webhooks. Billing access is checked only after you grant its optional host permission.
+- **Optional billing.** Start a 7-day free trial followed by $5/month. Pocketflow-hosted checkout handles recurring payments; a Supabase Edge Function verifies signed subscription webhooks. Billing access is checked only after you grant its optional host permission.
 - **Multiple profiles, unlimited fields.** Keep Personal, Work, and other sets of values. Each profile has unlimited custom fields with your own labels and values.
 - **Drag and drop.** Grab the handle on any value card and drop it on a form field. The target field is outlined while you drag, and a success toast confirms the fill.
 - **Click to insert or copy.** Click a card to insert it into the field you last focused, or click the copy icon to put the value on your clipboard. Right-click a card for *Insert*, *Copy*, and *Manage fields*.
@@ -75,7 +75,7 @@ No general website access or sign-in is required. The billing backend permission
 
 ### Configure and deploy billing
 
-The extension's billing endpoints are set in `lib/billing.js` and `manifest.json`. Deploy [`billing-backend/`](billing-backend/README.md) to Vercel, configure Vercel KV and Pocketflow server-only secrets, register the signed webhook, and update the backend origin in both extension files to your actual Vercel HTTPS domain. Confirm the Pocketflow offer itself is set to **$5/month with a 7-day trial**. Rotate the API key shared in chat before using it. Until deployed and configured, billing and form filling will remain unavailable.
+The extension's billing endpoints are set in `lib/billing.js` and `manifest.json`. Configure the Supabase database schema, deploy [`supabase/functions/snapfield-billing/`](supabase/README.md), add Pocketflow secrets in the Supabase dashboard, and register the signed webhook. Confirm the Pocketflow offer itself is set to **$5/month with a 7-day trial**. Rotate the API key shared in chat before using it. Until deployed and configured, billing and form filling will remain unavailable.
 
 The no-account trial is tied to a random browser-installation identifier. Clearing extension data or reinstalling may create a new identifier; this is not an identity-grade trial-abuse prevention mechanism.
 
@@ -178,7 +178,7 @@ Saved form values are stored on this device, in the browser profile's local exte
 | `activeTab` | Get temporary access to the current tab only after you open the popup, use the page context menu, or invoke the extension shortcut. This is what lets SnapField read a focused field and fill it without asking for access to every website. |
 | `scripting` | Inject `content.js` on demand into the active tab (and its frames where allowed) to find fields, show the drag highlight, and fill values. |
 | `contextMenus` | Add the **SnapField** submenu to the right-click menu of editable fields. |
-| Optional host `https://billing-backend.thankslp05.workers.dev/*` | Contact the billing backend to start checkout or verify subscription status, requested only after you choose the billing action. |
+| Optional host `https://fccoquosjbxrripjozql.supabase.co/*` | Contact the billing backend to start checkout or verify subscription status, requested only after you choose the billing action. |
 
 SnapField does **not** request broad website access, `webRequest`, `cookies`, or `clipboardRead`. It has no `content_scripts` entry in the manifest and does not run on pages until you invoke it.
 

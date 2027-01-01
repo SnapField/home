@@ -12,7 +12,7 @@
     "contextMenus"
   ],
   "optional_host_permissions": [
-    "https://billing-backend.thankslp05.workers.dev/*"
+    "https://fccoquosjbxrripjozql.supabase.co/*"
   ],
   "background": {
     "service_worker": "background.js"

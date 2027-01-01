@@ -71,7 +71,7 @@ if (manifest) {
 
   const permissions = Array.isArray(manifest.permissions) ? [...manifest.permissions].sort() : [];
   expect(JSON.stringify(permissions) === JSON.stringify(['activeTab', 'contextMenus', 'scripting', 'storage']), 'permissions are exactly activeTab, contextMenus, scripting, storage');
-  expect(JSON.stringify(manifest.optional_host_permissions || []) === JSON.stringify(['https://billing-backend.thankslp05.workers.dev/*']), 'only the billing backend is requested as an optional host permission');
+  expect(JSON.stringify(manifest.optional_host_permissions || []) === JSON.stringify(['https://fccoquosjbxrripjozql.supabase.co/*']), 'only the billing backend is requested as an optional host permission');
 
   const forbiddenKeys = [
     'host_permissions', 'optional_permissions', 'content_scripts',
@@ -145,7 +145,7 @@ for (const file of RUNTIME_NO_NETWORK) {
 
 const allowedUrlPrefixes = [
   'http://www.w3.org/2000/svg',
-  'https://billing-backend.thankslp05.workers.dev'
+  'https://fccoquosjbxrripjozql.supabase.co'
 ];
 for (const file of RUNTIME_TEXT) {
   const source = readText(file);
