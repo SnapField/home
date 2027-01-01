@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SnapField — Private Form Filler",
   "short_name": "SnapField",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Fill forms by dragging, clicking, or right-clicking saved values. Your data stays on this device.",
   "minimum_chrome_version": "116",
   "permissions": [
