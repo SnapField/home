@@ -193,9 +193,13 @@ async function handleCheckout(request) {
 }
 
 async function handleStatus(request) {
-  const installationId = new URL(request.url).searchParams.get('installationId');
+  const url = new URL(request.url);
+  const installationId =
+    url.searchParams.get('installationId') ||
+    url.searchParams.get('installation_id') ||
+    request.headers.get('X-SnapField-Installation-ID');
   if (!validInstallationId(installationId)) {
-    return json({ error: 'A valid installation ID is required.' }, 400);
+    return json({ active: false, status: 'inactive', portalUrl: null });
   }
   try {
     const query = new URLSearchParams({
