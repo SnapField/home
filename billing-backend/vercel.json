@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/pocketsflow/webhook.js": {
+      "maxDuration": 10
+    }
+  }
+}
